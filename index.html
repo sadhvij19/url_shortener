@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>LinkLite - URL Shortener</title>
+
+<style>
+body{
+font-family:Arial;
+margin:0;
+background:#f3f4f6;
+text-align:center;
+}
+
+header{
+background:#2563eb;
+color:white;
+padding:15px;
+font-size:22px;
+}
+
+.container{
+background:white;
+padding:25px;
+border-radius:10px;
+box-shadow:0 8px 20px rgba(0,0,0,0.1);
+width:420px;
+margin:40px auto;
+}
+
+input{
+width:100%;
+padding:10px;
+margin-bottom:10px;
+}
+
+button{
+padding:10px 15px;
+background:#2563eb;
+color:white;
+border:none;
+border-radius:6px;
+cursor:pointer;
+}
+
+#result{
+margin-top:15px;
+font-weight:bold;
+}
+</style>
+</head>
+
+<body>
+
+<header>🔗 LinkLite URL Shortener</header>
+
+<div class="container">
+<input id="url" placeholder="Paste long URL here">
+<button onclick="shorten()">Create Link</button>
+<div id="result"></div>
+</div>
+
+<!-- IMPORTANT: script at bottom -->
+<script>
+async function shorten(){
+const url=document.getElementById("url").value;
+
+if(!url){
+alert("Enter URL");
+return;
+}
+
+try{
+const res=await fetch("http://localhost:3000/shorten",{
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify({url})
+});
+
+const data=await res.json();
+
+document.getElementById("result").innerHTML =
+'<a href="'+data.short+'" target="_blank">'+data.short+'</a>';
+}catch(e){
+alert("Server not running");
+}
+}
+</script>
+
+</body>
+</html>
